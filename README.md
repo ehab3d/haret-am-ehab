@@ -5,6 +5,6 @@
 ## المصادر
 
 - صوت الشارع: تسجيل من الدرب الأحمر، Vincent Battesti و Nicolas Puig، رخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)، متقطّع ومتعدّل. [المصدر](https://doi.org/10.5281/zenodo.3950869)
-- الخيامية (`tex/khay_c.jpg` و `tex/s/khay_c.jpg`): صورة Zanzibert، رخصة [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، مقصوصة ومعدولة. [المصدر](https://commons.wikimedia.org/wiki/File:Egyptian_Khayamiya_-_a_typical_%22Street_Panel%22_design_by_the_tentmakers_of_Cairo,_circa_1970-2000..jpg)
+- الخيامية (`tex/khay_c.webp` و `tex/s/khay_c.webp`): صورة Zanzibert، رخصة [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)، مقصوصة ومعدولة. [المصدر](https://commons.wikimedia.org/wiki/File:Egyptian_Khayamiya_-_a_typical_%22Street_Panel%22_design_by_the_tentmakers_of_Cairo,_circa_1970-2000..jpg)
 - صاج وخشب: [Poly Haven](https://polyhaven.com/textures)، CC0.
 - [three.js](https://threejs.org) رخصة MIT، وخطوط Aref Ruqaa و Cairo رخصة OFL.
