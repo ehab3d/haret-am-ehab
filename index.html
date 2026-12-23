@@ -3,6 +3,8 @@
 <title>حارة عم إيهاب</title>
 <meta name="claude:search" content="مشهد ثلاثي الأبعاد تفاعلي لحارة شعبية في القاهرة والجيزة: عمارات طوب أحمر، بلكونات وغسيل، محلات، توك توك، أسلاك ودشات، ويافطة قماش مكتوب عليها بنحبك عم إيهاب، ولعبة بيّاع في بقالة الحارة، وقهوة المعلم أحمد رجب شغالة، وعربية سمين أبو علي، وحواري جانبية وأصوات. Includes a shopkeeper game: serve customers and give change. A walkable 3D Cairo alley with red brick buildings, day and night modes and a rooftop view of the pyramids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="الحارة"><meta name="theme-color" content="#2a1710">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:Ruqaa;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5.1.0/files/aref-ruqaa-arabic-700-normal.woff2) format("woff2")}
 @font-face{font-family:CairoF;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.1.0/files/cairo-arabic-700-normal.woff2) format("woff2")}
@@ -72,6 +74,28 @@ button,#pad{touch-action:manipulation;-webkit-tap-highlight-color:transparent}ht
 #fps{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));background:#22130dd9;border-radius:8px;padding:4px 10px;font-size:13px;pointer-events:none}
 #lost{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:#2a1710;text-align:center;padding:24px;font-size:19px}#lost button{border:0;border-radius:14px;background:#f2b632;color:#3a1408;font:700 21px CairoF,Tahoma,sans-serif;min-height:56px;padding:0 38px}
 @media(max-height:480px){#set{bottom:62px;max-height:calc(100dvh - 72px);width:min(600px,calc(100vw - 20px))}#set header b{font-size:21px}}
+/* ---------- فول سكرين ووضع العرض ---------- */
+#fs{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:46px;height:46px;border:0;border-radius:12px;background:#22130dd9;display:grid;place-items:center;cursor:pointer;padding:0}#fs svg{width:24px;height:24px;fill:none;stroke:#ffd98a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#fs:focus-visible{outline:2px solid #f0a35a}#fs[aria-pressed=true] .a,#fs[aria-pressed=false] .b{display:none}
+#fps{left:calc(68px + env(safe-area-inset-left))!important;top:calc(20px + env(safe-area-inset-top))}
+body:has(#hud:not([hidden])) #fs{display:none}
+#me{right:calc(12px + env(safe-area-inset-right))}#errw{right:calc(12px + env(safe-area-inset-right));left:calc(12px + env(safe-area-inset-left))}#pad{left:calc(18px + env(safe-area-inset-left))}
+#gof{border:2px solid #f2b63299;border-radius:14px;background:none;color:#ffd98a;font:700 17px CairoF,Tahoma,sans-serif;min-height:50px;padding:0 26px;cursor:pointer}
+@media(orientation:landscape) and (max-height:560px){
+ #bar{bottom:auto;top:calc(8px + env(safe-area-inset-top));left:calc(64px + env(safe-area-inset-left));transform:none;padding:3px;background:#22130dc9;border-radius:12px}#bar button{min-height:40px;padding:0 13px;font-size:14px;border-radius:9px}
+ #fs{top:calc(8px + env(safe-area-inset-top))}#me{top:calc(8px + env(safe-area-inset-top));background:#22130dc9}
+ #errw{top:calc(60px + env(safe-area-inset-top));justify-content:flex-start}#tip{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));display:block;background:#22130db3}
+ #pad{bottom:calc(20px + env(safe-area-inset-bottom));left:calc(26px + env(safe-area-inset-left));width:124px;height:124px;background:#22130d59;border-color:#fff3e240}#pad i{left:38px;top:38px;background:#fff3e2b8}
+ #talk{bottom:calc(30px + env(safe-area-inset-bottom));right:calc(22px + env(safe-area-inset-right));left:auto;transform:none;min-height:56px;max-width:46vw}#talk span{overflow:hidden;text-overflow:ellipsis}
+ #places{bottom:auto;top:calc(62px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));transform:none;grid-template-columns:repeat(2,1fr);width:300px;max-height:calc(100dvh - 76px)}#places button{min-height:44px}
+ #set{bottom:auto;top:calc(8px + env(safe-area-inset-top));max-height:calc(100dvh - 16px);width:min(620px,calc(100vw - 24px))}#set header b{font-size:21px;line-height:1.2}#setx{height:44px}.tb{margin-bottom:8px;position:sticky;top:-10px;background:#22130d;z-index:1}.pn{gap:8px}
+ #note{top:auto;bottom:calc(70px + env(safe-area-inset-bottom));padding:6px 20px}#note b{font-size:22px}#hud #top{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));gap:5px;justify-content:space-between;flex-wrap:nowrap}#top>*{background:#22130dd0;min-height:38px;border-radius:9px;white-space:nowrap}#top>#clock{background:#c4161c}#top #quit{background:#c4161c;margin-inline-start:auto}
+ #toast{top:52px;bottom:auto;font-size:18px;padding:3px 16px}#tray{width:min(880px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));background:#7a1014d9;border-radius:14px}#tray button{min-height:62px}
+ #cook{width:min(400px,46vw);bottom:calc(84px + env(safe-area-inset-bottom));padding:3px 12px 9px;background:#22130dd0}#cook b{font-size:14px;line-height:1.3;display:block}#cook div{height:22px;margin-top:2px}
+ #bub{width:min(260px,38vw)}
+ #load b{font-size:38px}#load{gap:10px}#go{min-height:52px}
+}
+
+body:has(#hud:not([hidden])) #note,body:has(#hud:not([hidden])) #tip{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
@@ -87,6 +111,7 @@ button,#pad{touch-action:manipulation;-webkit-tap-highlight-color:transparent}ht
 <div id="errw"><div id="err" hidden><svg id="ea" viewBox="0 0 24 24"><path d="M12 2 20 20 12 15.500 4 20z"/></svg><span id="et"></span><b id="ed"></b><button id="ex" aria-label="إلغاء المشوار">×</button></div></div>
 <button id="talk" hidden><span id="tk"></span><kbd>E</kbd></button>
 <div id="note" role="status"><b></b><span></span></div>
+<button id="fs" aria-pressed="false" aria-label="فول سكرين"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 <div id="fade"></div>
 <template id="srcT"><div class="cr"><p>صوت الشارع: تسجيل من الدرب الأحمر، <a href="https://doi.org/10.5281/zenodo.3950869" target="_blank" rel="noopener">Battesti &amp; Puig</a>، <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>، متقطّع ومتعدّل.</p><p>الخيامية: <a href="https://commons.wikimedia.org/wiki/File:Egyptian_Khayamiya_-_a_typical_%22Street_Panel%22_design_by_the_tentmakers_of_Cairo,_circa_1970-2000..jpg" target="_blank" rel="noopener">صورة Zanzibert</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>، مقصوصة ومعدولة.</p><p>صاج وخشب: <a href="https://polyhaven.com/textures" target="_blank" rel="noopener">Poly Haven</a>، CC0.</p></div></template>
 <div id="set" role="dialog" aria-label="الإعدادات" hidden></div>
@@ -1086,7 +1111,7 @@ ao.updateGtaoMaterial({radius:.7,distanceExponent:1.4,thickness:1.2,scale:1.25,s
 comp.addPass(new RenderPass(scene,cam));comp.addPass(ao);comp.addPass(bloom);comp.addPass(new OutputPass());
 ao.overrideVisibility=function(){scene.traverse(o=>{this._visibilityCache.set(o,o.visible);if(o.isPoints||o.isLine||o.isSprite||o.material===blobM)o.visible=false})};
 let q=GQ.px*GQ.k;
-function size(){const w=innerWidth,h=innerHeight,p=q<1?q*min(1,devicePixelRatio||1):min(devicePixelRatio||1,q);renderer.setPixelRatio(p);renderer.setSize(w,h,false);if(GQ.fx){comp.setPixelRatio(p);comp.setSize(w,h)}cam.aspect=w/h;cam.fov=w<h?76:60;cam.updateProjectionMatrix()}
+function size(){const w=innerWidth,h=innerHeight,p=q<1?q*min(1,devicePixelRatio||1):min(devicePixelRatio||1,q);renderer.setPixelRatio(p);renderer.setSize(w,h,false);if(GQ.fx){comp.setPixelRatio(p);comp.setSize(w,h)}cam.aspect=w/h;fovN()}const fovN=()=>{const w=innerWidth,h=innerHeight,f=w<h?76:Gm.on||!S.walk?60:min(60,Math.atan(1.06*h/w)*360/PI);if(abs(f-cam.fov)>.05||fovN.a!=cam.aspect){cam.fov=f;fovN.a=cam.aspect;cam.updateProjectionMatrix()}};
 addEventListener('resize',size);
 
 /* ---------- حركة ---------- */
@@ -1101,7 +1126,7 @@ const C=$('c');C.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,e.
 C.addEventListener('pointermove',e=>{if(!drag||drag[2]!=e.pointerId)return;const k=.0042*(cam.fov/60)*CFG.sens;if(Gm.on){Gm.look=clamp(Gm.look+(e.clientX-drag[0])*k,-.6,.6);drag[0]=e.clientX;return}S.yaw+=(e.clientX-drag[0])*k;S.pit=clamp(S.pit+(e.clientY-drag[1])*k,-1.35,1.4);drag[0]=e.clientX;drag[1]=e.clientY});
 for(const n of['pointerup','pointercancel'])C.addEventListener(n,()=>drag=null);
 C.addEventListener('wheel',e=>{e.preventDefault();if(Gm.on)return;stop();step(0,-Math.sign(e.deltaY)*.45)},{passive:false});
-const pad=$('pad'),joy=[0,0];pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);pm2(e);stop();hide()});const pm2=e=>{const r=pad.getBoundingClientRect();let x=(e.clientX-r.left-56)/42,y=(e.clientY-r.top-56)/42;const l=max(1,Math.hypot(x,y));joy[0]=x/l;joy[1]=-y/l;pad.firstElementChild.style.transform=`translate(${joy[0]*32}px,${-joy[1]*32}px)`};
+const pad=$('pad'),joy=[0,0];pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);pm2(e);stop();hide()});const pm2=e=>{const r=pad.getBoundingClientRect();const h=r.width/2,k=r.width*.375;let x=(e.clientX-r.left-h)/k,y=(e.clientY-r.top-h)/k;const l=max(1,Math.hypot(x,y));joy[0]=x/l;joy[1]=-y/l;pad.firstElementChild.style.transform=`translate(${joy[0]*32}px,${-joy[1]*32}px)`};
 pad.addEventListener('pointermove',e=>{if(pad.hasPointerCapture(e.pointerId))pm2(e)});for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{joy[0]=joy[1]=0;pad.firstElementChild.style.transform=''});
 const hit=(x,z)=>x<-32||x>32||z>14.4||solids.some(b=>x>b[0]-.4&&x<b[1]+.4&&z>b[2]-.4&&z<b[3]+.4);
 function step(r,f){const s=sin(S.yaw),c=cos(S.yaw),dx=r*c-f*s,dz=-r*s-f*c;if(S.walk){if(!hit(S.x+dx,S.z))S.x+=dx;if(!hit(S.x,S.z+dz))S.z+=dz}else{S.x=clamp(S.x+dx*2,-90,90);S.z=clamp(S.z+dz*2,-130,60)}}
@@ -1470,7 +1495,7 @@ function game(dt,t){
   if(Gm.st=='idle'){Gm.wait-=dt;if(Gm.time<=0)return finish(true);if(Gm.wait<0)spawn();return}
   if(Gm.st=='come'||Gm.st=='go'){const g=c.path[0],dx=g.x-c.position.x,dz=g.z-c.position.z,d=Math.hypot(dx,dz),v=dt*(Gm.st=='go'?2.6:2.3);if(d<v+.02){c.path.shift();if(!c.path.length){if(Gm.st=='come'){c.rotation.set(0,Math.atan2(eye.x-c.position.x,eye.z-c.position.z),0);stride(c,t,false);ask()}else{c.visible=false;Gm.st='idle';Gm.wait=.35;if(Gm.lives<=0)finish(false)}}}else{c.position.x+=dx/d*v;c.position.z+=dz/d*v;const w=Math.atan2(dx,dz);let q=w-c.rotation.y;c.rotation.y+=Math.atan2(sin(q),cos(q))*min(1,dt*9);stride(c,t*1.5,true)}return}
   if(Gm.st=='give')return;Gm.pat-=dt;const f=clamp(Gm.pat/Gm.max),u=$('pat').firstChild;u.style.width=f*100+'%';u.style.background=f>.5?'#2f7d3a':f>.25?'#d98a1a':'#c4161c';
-  const h=c.o.t=='kid'?1.32:1.86,p=V(c.position.x,h,c.position.z).project(cam),b=$('bub'),bw=b.offsetWidth,bh=b.offsetHeight;const wide=innerWidth>=700;b.className=wide?'side':'';b.style.transform=`translate(${clamp((p.x+1)/2*innerWidth+(wide?95:-bw/2),8,innerWidth-bw-8)}px,${clamp((1-p.y)/2*innerHeight+(wide?0:-bh-20),wide?(innerHeight<480?46:66):112,innerHeight*.6)}px)`;
+  const h=c.o.t=='kid'?1.32:1.86,p=V(c.position.x,h,c.position.z).project(cam),b=$('bub'),bw=b.offsetWidth,bh=b.offsetHeight;const wide=innerWidth>=700||innerHeight<480;b.className=wide?'side':'';b.style.transform=`translate(${clamp((p.x+1)/2*innerWidth+(wide?95:-bw/2),8,innerWidth-bw-8)}px,${clamp((1-p.y)/2*innerHeight+(wide?0:-bh-20),wide?(innerHeight<480?46:66):112,innerHeight*.6)}px)`;
   if(Gm.pat<=0){Gm.lives--;hud();toast(pk(GONE),'#8a1014');leave()}}
 if(coarse)$('tip').textContent='اسحب عشان تبص حواليك، واتمشى بالدايرة اللي تحت';
 document.addEventListener('visibilitychange',()=>{if(!Snd.ctx)return;document.hidden?Snd.ctx.suspend():Snd.on&&Snd.ctx.resume()});addEventListener('pointerdown',()=>{if(Snd.on&&Snd.ctx?.state!='running')Snd.ctx?.resume()});
@@ -1582,6 +1607,7 @@ const pickG=v=>{CFG.g=v;if(v=='auto'){CFG.at=guess();CFG.ak=1;setTier(CFG.at)}el
   seg('عدّاد السرعة',[[0,'مخفي'],[1,'ظاهر']],()=>CFG.fps,v=>{CFG.fps=v;$('fps').hidden=!v;saveP()})]],
  ['اللعب',[
   seg('الوقت',[[0,'بالنهار'],[1,'بالليل']],()=>+U.night.value,v=>{if(+U.night.value!=v)nightF(v)}),
+  coarse&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)?seg('الشاشة في الفول سكرين',[[1,'بالعرض دايمًا'],[0,'زي ما انت ماسكه']],()=>CFG.land??1,v=>{CFG.land=v;saveP()}):'',
   rng('سرعة لفّة الكاميرا',.4,2,.1,()=>CFG.sens,v=>{CFG.sens=v;saveP()},pc),
   (()=>{const b=el('button',{type:'button',className:'dg',textContent:'ابدأ من الأول'});b.onclick=()=>{if(!b.sure){b.sure=1;b.textContent='متأكد؟ الفلوس والألقاب هتتمسح';setTimeout(()=>{b.sure=0;b.textContent='ابدأ من الأول'},3500);return}Object.assign(PF,{m:0,e:0,f:[],n:0,gl:0});for(const f of FN)f.g.visible=true;Q.cur=null;errUI();save();meUI();b.sure=0;b.textContent='اتمسح، بداية جديدة'};return b})()]],
  ['المصادر',[$('srcT').content.cloneNode(true)]]];
@@ -1592,10 +1618,18 @@ $('setb').onclick=()=>openSet($('set').hidden);addEventListener('keydown',e=>{if
 /* تبديل النهار والليل ورا ستارة عشان التحميل مايبانش */
 function nightF(n){const f=$('fade');f.style.opacity=1;setTimeout(()=>{setNight(!!n);AU.w=0;setTimeout(()=>f.style.opacity=0,140);setUI()},calm?0:270)}
 $('fps').hidden=!CFG.fps;
+/* ---------- فول سكرين ---------- */
+const FS={el:()=>document.fullscreenElement||document.webkitFullscreenElement,can:!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),app:matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!navigator.standalone,ios:/iPhone|iPod/.test(navigator.userAgent)};
+async function fsGo(on=!FS.el()){const d=document.documentElement;if(!FS.can){if(FS.ios)iosCard();return}
+  try{if(on){await(d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen());if(coarse&&CFG.land!==0)await screen.orientation?.lock?.('landscape').catch(()=>{})}else{screen.orientation?.unlock?.();await(document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen())}}catch(e){}}
+function iosCard(){card('فول سكرين على الآيفون','سفاري مابيسمحش بيها من زرار، بس ممكن تفتحها زي أي تطبيق:\n١. دوس زرار المشاركة في سفاري\n٢. اختار «إضافة إلى الشاشة الرئيسية»\n٣. افتح الحارة من الأيقونة الجديدة',[['تمام',()=>{}]])}
+const fsUI=()=>{const f=!!FS.el(),b=$('fs');b.setAttribute('aria-pressed',f);b.setAttribute('aria-label',f?'اخرج من الفول سكرين':'فول سكرين');setTimeout(size,60);setTimeout(size,400)};
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fsUI);addEventListener('orientationchange',()=>{setTimeout(size,120);setTimeout(size,500)});
+$('fs').hidden=FS.app||!FS.can&&!FS.ios;$('fs').onclick=()=>fsGo();addEventListener('keydown',e=>{if(e.code=='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.metaKey)fsGo()});
 gfx(1);update(0,0);animate(1);draw();setUI();
 $('fill').style.width='100%';const enter=snd=>{const l=$('load');if(!l||l.done)return;l.done=1;if(snd&&!CFG.mute)sndToggle(true);l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.remove(),900);setTimeout(hide,6000);if(!PF.n&&!PF.f.length)setTimeout(()=>Gm.on||note('أهلًا بيك في الحارة','اللي فوق راسه ! محتاج منك مشوار'),1500)};
-if(window.__stop)enter(false);else{$('load').classList.add('rdy');$('msg').textContent=coarse?'اسحب الشاشة تبص حواليك، والدايرة تمشّيك':'اسحب بالماوس تبص، وامشي بالأسهم أو WASD، واتكلم بـ E';const b=document.createElement('button');b.id='go';b.textContent='ادخل الحارة';b.onclick=()=>enter(true);$('load').append(b);b.focus({preventScroll:true})}
-function draw(){const wr=renderer.shadowMap.needsUpdate;if(wr||!(draw.n=(draw.n??0)+1&7)||draw.w!=S.walk||Math.hypot(S.x-(draw.x??1e9),S.z-draw.z)>3){draw.w=S.walk;draw.x=S.x;draw.z=S.z;cull(wr);if(wr)draw.n=-1}if(GQ.fx)comp.render();else{renderer.setRenderTarget(null);renderer.render(scene,cam)}renderer.autoClear=false;renderer.setRenderTarget(null);renderer.clearDepth();renderer.render(OV,cam);renderer.autoClear=true};
+if(window.__stop)enter(false);else{$('load').classList.add('rdy');$('msg').textContent=coarse?'اسحب الشاشة تبص حواليك، والدايرة تمشّيك':'اسحب بالماوس تبص، وامشي بالأسهم أو WASD، واتكلم بـ E';const b=document.createElement('button');b.id='go';b.textContent='ادخل الحارة';b.onclick=()=>enter(true);$('load').append(b);if(FS.can&&!FS.app&&coarse){const c=document.createElement('button');c.id='gof';c.textContent='ادخل فول سكرين';c.onclick=()=>{fsGo(true);enter(true)};$('load').append(c)}b.focus({preventScroll:true})}
+function draw(){fovN();const wr=renderer.shadowMap.needsUpdate;if(wr||!(draw.n=(draw.n??0)+1&7)||draw.w!=S.walk||Math.hypot(S.x-(draw.x??1e9),S.z-draw.z)>3){draw.w=S.walk;draw.x=S.x;draw.z=S.z;cull(wr);if(wr)draw.n=-1}if(GQ.fx)comp.render();else{renderer.setRenderTarget(null);renderer.render(scene,cam)}renderer.autoClear=false;renderer.setRenderTarget(null);renderer.clearDepth();renderer.render(OV,cam);renderer.autoClear=true};
 window.__dbg={MEM,MAT,GQ,CFG,GPU,TIER,setTier,gfx,cull,CEL,PCL,GRP,autoQ,AU,guess,openSet,vendors,CALLS,TRI,FULC,scene,pickG,waveBanner,pose,vis,banner,PLC,REC,hitS,places,Q,ERR,NPC,PF,FN,talk,quests,take,fireworks,enter,AG,FK,BL,SC,TR,CI,P_,ROLE,GROUPS,CATS,PG,crowd,solveP,hit,wallA,EMIT,realTick,MODE,SW,cust,CAFE,KAFE,CART,brief,tourAt,GAPS,ACT,VIEWS,speak,chatter,sound,sndToggle,Snd,CHAT,say,ZN,teaG,RAGAB,Gm,startDay,PR,game,S,cam,comp:{render:draw},animate,update,setNight,go,renderer,ao};
 let last=performance.now(),acc=0,fr=0,lvl=0;
 function loop(n){if(window.__stop)return;requestAnimationFrame(loop);if(window.__lost||CFG.cap&&n-last<1000/CFG.cap-4)return;const raw=(n-last)/1000,dt=min(.05,max(0,raw)),t=n/1000;last=n;update(dt,t);if(!calm)animate(t);chatter(dt);sound(dt,t);draw();
