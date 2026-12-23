@@ -1837,7 +1837,7 @@ function tkUI(){const n=TSK.filter(t=>PF.dn.includes(t[0])).length;$('tkn').text
 const openTk=v=>{$('tasks').hidden=!v;$('tkb').setAttribute('aria-expanded',v);if(v){$('places').hidden=true;openSet(false);tkUI();$('tkx').focus({preventScroll:true})}};
 $('tkb').onclick=()=>openTk($('tasks').hidden);$('tkx').onclick=()=>openTk(false);C.addEventListener('pointerdown',()=>openTk(false));$('plc').addEventListener('click',()=>openTk(false));$('setb').addEventListener('click',()=>openTk(false));$('play').addEventListener('click',()=>openTk(false));addEventListener('keydown',e=>{if(e.key=='Escape')openTk(false)});
 /* ---------- مين بيلعب: الاسم ووقت اللعب بس ---------- */
-const TRK={url:"",key:""},ME=(()=>{try{return JSON.parse(localStorage.getItem('hara-id')||'null')||{}}catch(e){return{}}})(),saveME=()=>{try{localStorage.setItem('hara-id',JSON.stringify(ME))}catch(e){}};
+const TRK={url:"https://qkoysxfncwzclirzhctu.supabase.co",key:"sb_publishable_wKpYPK5s3H6KOCHEE1iIDg_gt5bqIV6"},ME=(()=>{try{return JSON.parse(localStorage.getItem('hara-id')||'null')||{}}catch(e){return{}}})(),saveME=()=>{try{localStorage.setItem('hara-id',JSON.stringify(ME))}catch(e){}};
 const uid=()=>crypto.randomUUID?.()??'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 if(!ME.id){ME.id=uid();saveME()}ME.name??='';
 const TK={s:0,on:0,fresh:true,in:performance.now(),last:performance.now()};
