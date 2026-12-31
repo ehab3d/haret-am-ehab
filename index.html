@@ -27,18 +27,23 @@ h2{font-weight:900;font-size:24px;margin:34px 0 14px}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:start}
 li{background:#2a1523;border-radius:12px;overflow:hidden}li img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
 li b{display:block;font-weight:900;font-size:18px;line-height:1.4;padding:10px 13px 0}li p{font-size:14.5px;line-height:1.6;padding:2px 13px 13px;color:#f0dcc6}
+.ft{font-size:clamp(46px,12vw,76px);line-height:1.1;margin:26px 0 14px;text-shadow:0 0 26px #ff2f7e,0 0 60px #2f74ff}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:start}figure{position:relative;border-radius:16px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{position:absolute;inset:auto 0 0;padding:52px 14px 12px;font-size:15px;line-height:1.5;color:#fff;background:linear-gradient(0deg,#0d0a17f0 20%,#0d0a1700)}figcaption b{display:block;font-weight:900;font-size:clamp(21px,5vw,30px);line-height:1.35}
 .m{margin:20px auto 0;max-width:40em;color:#f0dcc6;font-size:15.5px}
 .go{position:fixed;inset:auto 0 0;padding:26px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#160b14 62%,#160b1400);text-align:center}
 .go a{display:block;max-width:440px;margin:auto;background:#1f8f86;color:#fff;text-decoration:none;font-weight:900;font-size:21px;line-height:1.3;padding:12px 18px 14px;border-radius:12px;box-shadow:0 4px 0 #0f544f}.go a:hover{background:#25a298}.go a:active{transform:translateY(3px);box-shadow:0 1px 0 #0f544f}.go a:focus-visible{outline:3px solid #fbeedb;outline-offset:3px}
 .go small{display:block;margin-top:9px;font-size:13.5px;min-height:1.6em;color:#f0dcc6;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.op{grid-template-columns:1fr}}
 @media(max-width:720px){ul{grid-template-columns:1fr 1fr;gap:10px}li b{font-size:16px;padding:8px 10px 0}li p{font-size:13.5px;padding:1px 10px 11px}}
 @media(max-width:340px){ul{grid-template-columns:1fr}}
 </style></head><body>
 <main>
 <img class="lg" src="2/art/logo.webp" width="1000" height="801" alt="حارة عم إيهاب II: الحتة كلها">
-<h1>الحارة نقلت، والحتة كلها اتفتحت</h1>
+<h1>الحارة نقلت للجزء التاني</h1>
 <p class="s">الجزء الأول اتقفل خلاص، وكله بقى في الجزء التاني. فلوسك واسمك معاك زي ما هم، على نفس الجهاز والمتصفح.</p>
-<h2>إيه الجديد؟</h2>
+<h2 class="ft">فتحنا!</h2>
+<div class="op"><figure><img src="new/op_f.webp" width="680" height="523" alt="فريق نجوم الحارة على الملعب"><figcaption><b>نجوم الحارة</b>ملعب خماسي كامل بعد الجامع الكبير</figcaption></figure><figure><img src="new/op_b.webp" width="680" height="523" alt="ماتش بلياردو في صالة الناصية"><figcaption><b>بلياردو الناصية</b>ضد الكمبيوتر أو صاحبك من موبايله</figcaption></figure></div>
+<h2>وكمان</h2>
 <ul>
 <li><img src="new/bil.webp" width="448" height="280" alt="ترابيزات بلياردو بألوان مختلفة"><b>بلياردو مع صاحبك</b><p>أونلاين من موبايلك أو ضد الكمبيوتر، و6 ترابيزات و12 عصاية.</p></li>
 <li><img src="new/souq.webp" width="448" height="280" alt="ميزان خضار في السوق"><b>السوق كله شغال</b><p>خضار وعطارة وفرن وحلويات، وكل محل له لعبته وزباينه.</p></li>
