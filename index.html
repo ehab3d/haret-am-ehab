@@ -57,4 +57,9 @@ function stop(){clearInterval(I);t.textContent=''}
 function tick(){if(document.hidden)return;if(n<=0){clearInterval(I);mark();location.replace(GO);return}t.textContent='هندخل لوحدنا بعد '+n+' ثانية';n--}
 a.addEventListener('click',mark);['scroll','pointerdown','keydown','wheel'].forEach(function(e){addEventListener(e,stop,{passive:true,once:true})});
 if(!seen&&!U.has('room')){tick();I=setInterval(tick,1000)}})();
+/* وانت بتقرا الجديد، ملفات الجزء التاني بتنزل وتستناك */
+(function(){var s=navigator.serviceWorker,N=navigator.connection;if(seen||U.has('room')||!s||!window.DecompressionStream||N&&(N.saveData||/2g/.test(N.effectiveType)))return;
+addEventListener('load',function(){setTimeout(function(){fetch('2/ld.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+s.addEventListener('message',function(e){if(e.data&&e.data.t=='warm')try{localStorage.setItem('hara-hq',e.data.f)}catch(x){}});
+return s.register('2/sw.js',{updateViaCache:'none'}).then(function(r){var w=r.active||r.waiting||r.installing,go=function(){r.active&&r.active.postMessage({t:'keep',w:1,f:d.f,h:{},l:(matchMedia('(pointer:coarse)').matches?d.m:d.d).map(function(u){return new URL(u,new URL('2/',location.href)).href})})};if(r.active)go();else w.addEventListener('statechange',function(){if(w.state=='activated')go()})})}).catch(function(){})},600)})})();
 </script></body></html>
